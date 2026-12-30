@@ -3,26 +3,22 @@ NetworkId = 25925
 SyncMode = "full"
 NoPruning = false
 NoPrefetch = false
-LightPeers = 100
-UltraLightFraction = 75
 DatabaseCache = 512
-DatabaseFreezer = ""
 TrieCleanCache = 154
-TrieCleanCacheJournal = "triecache"
-TrieCleanCacheRejournal = 3600000000000
 TrieDirtyCache = 256
-TrieTimeout = 3600000000000
 SnapshotCache = 102
-EnablePreimageRecording = false
+TransactionHistory = 2350000
+StateHistory = 90000
+# 0 = unlimited: span-set / KIP-1559 verification reads the validator contract through the same
+# eth_call path and getValidators needs more than the 50M default
 RPCGasCap = 0
+RPCEVMTimeout = 5000000000
 RPCTxFeeCap = 1e+01
 
 [Eth.Miner]
-GasFloor = 90000000
-GasCeil = 90000000
+GasCeil = 50000000
 GasPrice = 25000000000
 Recommit = 3000000000
-Noverify = false
 
 [Eth.TxPool]
 Locals = []
@@ -37,14 +33,17 @@ AccountQueue = 64
 GlobalQueue = 4096
 Lifetime = 10800000000000
 
+# every GPO key listed: a partial section zeroes the missing ones (eth_feeHistory returned 1 block)
 [Eth.GPO]
 Blocks = 20
 Percentile = 60
+MaxHeaderHistory = 1024
+MaxBlockHistory = 1024
 MaxPrice = 500000000000
+IgnorePrice = 2
 
 [Node]
 DataDir = "/bkc-node/testnet/data"
-InsecureUnlockAllowed = true
 IPCPath = "geth.ipc"
 HTTPHost = "0.0.0.0"
 HTTPPort = 8545
@@ -55,26 +54,24 @@ WSHost = "0.0.0.0"
 WSPort = 8546
 WSOrigins = ["*"]
 WSModules = ["eth", "net", "web3", "txpool"]
-GraphQLVirtualHosts = ["*"]
+BatchRequestLimit = 100
+BatchResponseMaxSize = 25000000
 
 [Node.P2P]
 MaxPeers = 50
 NoDiscovery = false
+DiscoveryV4 = true
+DiscoveryV5 = false
 BootstrapNodes = [
-    "enode://508172970993ffb056dae18289538d2797aaff6bc7e5390015b3b7fc610d898eb43b66034fcada22a33ed73e49438ff5e31e133fc1fc6cb13f9a499caa92e1a4@49.0.196.232:30303",
-    "enode://d5ad9db30eeaf37fa8f82bc267463a52cfdd795d2497fe04844362326cbbb2a8511d46894f05d5a194e5059443a02af3f62b4ecfb4f53962e2160f92009d07ef@94.74.113.131:30303",
-    "enode://5365bfa05e2faea3c15e606e48c6c5be1d1a3b7e58b900f9aa1455e29b2a2a01fd35873c24e62fd6810c9227a92ff068bb3ba0df50518add5e86dc8b2a7e238d@159.138.245.15:30303",
-    "enode://434cf687f637bb63d7a6c7642901e368cd84d287a27fbb2d34f6780c681f3dd0f87443eff8df30eac7f650e083f4fb50df510586096e9b9b355cda7d38570118@43.255.107.142:30303"
+    "enode://c129cc033dc51eeb9f1402a46f599564363debdca59e889d67826a444d17e61b7dd01600f4c1dbdf81cfd7c9ed86d7bd385b4a450411686ab38fa918fa527ecc@43.255.104.73:30303",
 ]
-BootstrapNodesV5 = [
-    "enode://508172970993ffb056dae18289538d2797aaff6bc7e5390015b3b7fc610d898eb43b66034fcada22a33ed73e49438ff5e31e133fc1fc6cb13f9a499caa92e1a4@49.0.196.232:30303",
-    "enode://d5ad9db30eeaf37fa8f82bc267463a52cfdd795d2497fe04844362326cbbb2a8511d46894f05d5a194e5059443a02af3f62b4ecfb4f53962e2160f92009d07ef@94.74.113.131:30303",
-    "enode://5365bfa05e2faea3c15e606e48c6c5be1d1a3b7e58b900f9aa1455e29b2a2a01fd35873c24e62fd6810c9227a92ff068bb3ba0df50518add5e86dc8b2a7e238d@159.138.245.15:30303",
-    "enode://434cf687f637bb63d7a6c7642901e368cd84d287a27fbb2d34f6780c681f3dd0f87443eff8df30eac7f650e083f4fb50df510586096e9b9b355cda7d38570118@43.255.107.142:30303"
+StaticNodes = [
+    "enode://c129cc033dc51eeb9f1402a46f599564363debdca59e889d67826a444d17e61b7dd01600f4c1dbdf81cfd7c9ed86d7bd385b4a450411686ab38fa918fa527ecc@43.255.104.73:30303",
+    "enode://9a0faccfe2433d94f7dbc35761f8e781c7d9e95da2faba65e2781b9278109fa05f65e6e5d1e75f017eb76c94a538e5f31f036559e7a88cece81d24bcc427a68f@122.8.151.165:30303"
 ]
-StaticNodes = []
 TrustedNodes = []
 ListenAddr = ":30303"
+# no NAT key: NAT = "none" in a TOML file crashes geth 2.5.0 at start; absent = none, a public node passes --nat on the command line
 EnableMsgEvents = false
 
 [Node.HTTPTimeouts]

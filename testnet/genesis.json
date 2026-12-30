@@ -20,6 +20,33 @@
       "superNodeOwner": "0xAfa34AF3E9a2af71C5B1c6Ec7c7Df4d371B0A858",
       "period": 3
     },
+    "zurichBlock": {
+      "block": 35535108,
+      "period": 1
+    },
+    "berlinBlock": 35535108,
+    "londonBlock": 35535108,
+    "shanghaiTime": 0,
+    "cancunTime": 0,
+    "pragueTime": 0,
+    "osakaTime": 0,
+    "blobSchedule": {
+      "cancun": {
+        "target": 0,
+        "max": 0,
+        "baseFeeUpdateFraction": 3338477
+      },
+      "prague": {
+        "target": 0,
+        "max": 0,
+        "baseFeeUpdateFraction": 5007716
+      },
+      "osaka": {
+        "target": 0,
+        "max": 0,
+        "baseFeeUpdateFraction": 5007716
+      }
+    },
     "clique": {
       "span": 50,
       "period": 5,
